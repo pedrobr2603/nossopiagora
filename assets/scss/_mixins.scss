@@ -1,0 +1,359 @@
+// Media queries
+@mixin mobile {
+    @media (max-width: #{$breakpoint-md - 1px}) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg - 1px}) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: #{$breakpoint-lg}) {
+        @content;
+    }
+}
+
+@mixin mobile-up {
+    @media (min-width: #{$breakpoint-sm}) {
+        @content;
+    }
+}
+
+@mixin tablet-up {
+    @media (min-width: #{$breakpoint-md}) {
+        @content;
+    }
+}
+
+@mixin desktop-up {
+    @media (min-width: #{$breakpoint-lg}) {
+        @content;
+    }
+}
+
+// Flexbox utilities
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-start {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+@mixin flex-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin flex-column-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+// Grid utilities
+@mixin grid-auto-fit($min-width: 300px, $gap: $spacing-base) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+    gap: $gap;
+}
+
+@mixin grid-auto-fill($min-width: 300px, $gap: $spacing-base) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
+    gap: $gap;
+}
+
+// Button styles
+@mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-base;
+    border: none;
+    border-radius: $border-radius-base;
+    font-family: inherit;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    text-decoration: none;
+    cursor: pointer;
+    transition: $transition-base;
+    user-select: none;
+    
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+@mixin button-primary {
+    @include button-base;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-white);
+    box-shadow: $shadow-base;
+    
+    &:hover:not(:disabled) {
+        background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+        box-shadow: $shadow-neon;
+        transform: translateY(-1px);
+    }
+    
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+@mixin button-secondary {
+    @include button-base;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+    
+    &:hover:not(:disabled) {
+        background: var(--color-gray-dark);
+        border-color: var(--color-primary);
+        box-shadow: $shadow-base;
+    }
+}
+
+@mixin button-ghost {
+    @include button-base;
+    background: transparent;
+    color: var(--text-secondary);
+    
+    &:hover:not(:disabled) {
+        background: var(--bg-card);
+        color: var(--text-primary);
+    }
+}
+
+// Card styles
+@mixin card-base {
+    background: var(--bg-card);
+    border: 1px solid var(--border-secondary);
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    transition: $transition-base;
+}
+
+@mixin card-hover {
+    &:hover {
+        border-color: var(--border-accent);
+        box-shadow: $shadow-lg;
+        transform: translateY(-2px);
+    }
+}
+
+// Form styles
+@mixin input-base {
+    display: block;
+    width: 100%;
+    padding: $spacing-sm $spacing-base;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: $border-radius-base;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: $font-size-base;
+    transition: $transition-base;
+    
+    &::placeholder {
+        color: var(--text-muted);
+    }
+    
+    &:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.1);
+    }
+    
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+// Animations
+@mixin fade-in($duration: 0.3s) {
+    opacity: 0;
+    animation: fadeIn $duration ease-in-out forwards;
+}
+
+@mixin slide-up($duration: 0.3s) {
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUp $duration ease-out forwards;
+}
+
+@mixin pulse($color: var(--color-primary)) {
+    animation: pulse 2s infinite;
+    
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba($color, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba($color, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba($color, 0);
+        }
+    }
+}
+
+// Text utilities
+@mixin text-gradient($start: var(--color-primary), $end: var(--color-secondary)) {
+    background: linear-gradient(135deg, $start 0%, $end 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@mixin text-shadow($color: rgba(0, 0, 0, 0.5)) {
+    text-shadow: 0 2px 4px $color;
+}
+
+// Scrollbar
+@mixin custom-scrollbar($width: 8px, $track-color: var(--bg-secondary), $thumb-color: var(--color-gray-dark)) {
+    &::-webkit-scrollbar {
+        width: $width;
+    }
+    
+    &::-webkit-scrollbar-track {
+        background: $track-color;
+        border-radius: $border-radius-base;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+        background: $thumb-color;
+        border-radius: $border-radius-base;
+        
+        &:hover {
+            background: var(--color-gray-medium);
+        }
+    }
+}
+
+// Loading states
+@mixin loading-shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--bg-card) 25%,
+        var(--color-gray-dark) 50%,
+        var(--bg-card) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+// Backdrop blur
+@mixin backdrop-blur($blur: 10px, $bg: rgba(10, 10, 10, 0.8)) {
+    background: $bg;
+    backdrop-filter: blur($blur);
+    -webkit-backdrop-filter: blur($blur);
+}
+
+// Aspect ratio
+@mixin aspect-ratio($width: 16, $height: 9) {
+    position: relative;
+    
+    &::before {
+        content: '';
+        display: block;
+        width: 100%;
+        padding-top: percentage($height / $width);
+    }
+    
+    > * {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+// Truncate text
+@mixin truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin truncate-lines($lines: 2) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+// Position utilities
+@mixin absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@mixin absolute-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+// Automotive specific effects
+@mixin neon-glow($color: var(--color-primary)) {
+    box-shadow: 
+        0 0 5px $color,
+        0 0 10px $color,
+        0 0 20px $color,
+        0 0 40px $color;
+}
+
+@mixin racing-stripes($primary: var(--color-primary), $secondary: transparent) {
+    background: repeating-linear-gradient(
+        45deg,
+        $primary,
+        $primary 10px,
+        $secondary 10px,
+        $secondary 20px
+    );
+}
+
+@mixin chrome-effect {
+    background: linear-gradient(
+        135deg,
+        #c0c0c0 0%,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #d0d0d0 75%,
+        #b0b0b0 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

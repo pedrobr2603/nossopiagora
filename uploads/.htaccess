@@ -1,0 +1,123 @@
+# CarConnect - Upload Directory Security Configuration
+# Prevents direct access to uploaded files and blocks potentially harmful uploads
+
+# Deny access to this .htaccess file
+<Files ".htaccess">
+Order Allow,Deny
+Deny from all
+</Files>
+
+# Only allow specific image file types
+<FilesMatch "\.(jpg|jpeg|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Block all other file types
+<FilesMatch "\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent execution of PHP scripts in uploads directory
+<Files "*.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.phtml">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.php3">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.php4">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.php5">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Block potentially dangerous file extensions
+<FilesMatch "\.(exe|bat|cmd|com|pif|scr|vbs|js|jar|asp|aspx|cgi|pl|php|sh|py)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to backup files
+<FilesMatch "\.(bak|backup|old|orig|save|swp|tmp)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Set proper MIME types for images
+<IfModule mod_mime.c>
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+</IfModule>
+
+# Prevent directory browsing
+Options -Indexes
+
+# Set security headers for uploaded content
+<IfModule mod_headers.c>
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Prevent embedding in frames (clickjacking protection)
+    Header always set X-Frame-Options "DENY"
+    
+    # Force download instead of inline display for potentially unsafe files
+    <FilesMatch "\.(jpg|jpeg|png|gif)$">
+        Header set Content-Disposition "inline"
+    </FilesMatch>
+</IfModule>
+
+# Limit file upload size (5MB)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 5M
+    php_value post_max_size 5M
+</IfModule>
+
+# Prevent execution of server-side includes
+<IfModule mod_include.c>
+    Options -Includes -ExecCGI
+</IfModule>
+
+# Remove server signature
+ServerSignature Off
+
+# Block access to hidden files (starting with .)
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Additional security measures
+RewriteEngine On
+
+# Block access if the referrer contains these suspicious strings
+RewriteCond %{HTTP_REFERER} ^.*(<script|<iframe|<object|<embed).*$ [NC]
+RewriteRule .* - [F,L]
+
+# Block requests with suspicious query strings
+RewriteCond %{QUERY_STRING} ^.*(<script|<iframe|<object|<embed|javascript:|vbscript:).*$ [NC]
+RewriteRule .* - [F,L]
+
+# Prevent access to files with multiple extensions
+RewriteCond %{REQUEST_FILENAME} \.(php|phtml|php3|php4|php5|pl|py|jsp|asp|sh|cgi)\. [NC]
+RewriteRule .* - [F,L]
+
+# Log security violations (if mod_log_config is available)
+<IfModule mod_log_config.c>
+    LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-agent}i\"" combined
+    CustomLog "logs/uploads_access.log" combined env=!dontlog
+</IfModule>

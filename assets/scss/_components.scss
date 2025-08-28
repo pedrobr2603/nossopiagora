@@ -1,0 +1,881 @@
+// ============================================================================
+// COMPONENTS
+// Individual UI components with specific functionality
+// ============================================================================
+
+// Buttons
+// ----------------------------------------------------------------------------
+.btn {
+    @include button-base;
+    
+    &.btn-primary {
+        @include button-primary;
+    }
+    
+    &.btn-secondary {
+        @include button-secondary;
+    }
+    
+    &.btn-ghost {
+        @include button-ghost;
+    }
+    
+    &.btn-full {
+        width: 100%;
+    }
+    
+    &.btn-large {
+        padding: $spacing-base $spacing-xl;
+        font-size: $font-size-lg;
+    }
+    
+    &.btn-small {
+        padding: $spacing-xs $spacing-sm;
+        font-size: $font-size-sm;
+    }
+    
+    .icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.btn-icon {
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: $border-radius-base;
+    cursor: pointer;
+    transition: $transition-base;
+    
+    &:hover {
+        background: var(--bg-card);
+        color: var(--text-primary);
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
+    
+    .icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+// Cards
+// ----------------------------------------------------------------------------
+.card {
+    @include card-base;
+    padding: $spacing-lg;
+    
+    &.card-hover {
+        @include card-hover;
+    }
+}
+
+.post-card {
+    @include card-base;
+    position: relative;
+    margin-bottom: $spacing-lg;
+    transition: $transition-base;
+    
+    &:hover {
+        border-color: var(--color-primary);
+        box-shadow: 0 8px 25px rgba(255, 68, 68, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    &.pinned {
+        border-color: var(--color-accent-orange);
+        box-shadow: 0 0 20px rgba(255, 149, 0, 0.2);
+        
+        .pin-indicator {
+            @include flex-center;
+            position: absolute;
+            top: $spacing-base;
+            right: $spacing-base;
+            background: var(--color-accent-orange);
+            color: var(--color-white);
+            padding: $spacing-xs $spacing-sm;
+            border-radius: $border-radius-base;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-semibold;
+            z-index: 2;
+            
+            .icon {
+                width: 12px;
+                height: 12px;
+                margin-right: $spacing-xs;
+            }
+        }
+    }
+}
+
+.post-header {
+    @include flex-between;
+    padding: $spacing-base;
+    border-bottom: 1px solid var(--border-secondary);
+    
+    .user-info {
+        @include flex-start;
+        gap: $spacing-sm;
+        
+        .avatar {
+            @include flex-center;
+            width: $avatar-size-base;
+            height: $avatar-size-base;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-white);
+            border-radius: $border-radius-full;
+            font-weight: $font-weight-bold;
+            font-size: $font-size-sm;
+            text-transform: uppercase;
+            
+            &.large {
+                width: $avatar-size-lg;
+                height: $avatar-size-lg;
+                font-size: $font-size-xl;
+            }
+            
+            &.small {
+                width: $avatar-size-sm;
+                height: $avatar-size-sm;
+                font-size: $font-size-xs;
+            }
+        }
+        
+        .user-details {
+            h4 {
+                margin: 0;
+                font-size: $font-size-base;
+                font-weight: $font-weight-semibold;
+                color: var(--text-primary);
+            }
+            
+            .post-date {
+                font-size: $font-size-sm;
+                color: var(--text-muted);
+            }
+        }
+    }
+    
+    .post-actions {
+        position: relative;
+    }
+}
+
+.post-image {
+    position: relative;
+    width: 100%;
+    height: $post-image-height;
+    overflow: hidden;
+    
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: $transition-slow;
+    }
+    
+    &:hover img {
+        transform: scale(1.05);
+    }
+}
+
+.post-content {
+    padding: $spacing-base;
+    
+    .post-category {
+        margin-bottom: $spacing-sm;
+    }
+    
+    h3 {
+        margin-bottom: $spacing-sm;
+        font-size: $font-size-lg;
+        color: var(--text-primary);
+    }
+    
+    p {
+        color: var(--text-secondary);
+        line-height: $line-height-relaxed;
+        margin-bottom: 0;
+    }
+}
+
+.post-footer {
+    padding: $spacing-base;
+    border-top: 1px solid var(--border-secondary);
+    
+    .post-stats {
+        @include flex-start;
+        gap: $spacing-lg;
+    }
+}
+
+// Category Tags
+// ----------------------------------------------------------------------------
+.category-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-base;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    &.category-sports {
+        background: rgba(255, 68, 68, 0.2);
+        color: var(--color-primary);
+        border: 1px solid var(--color-primary);
+    }
+    
+    &.category-classic {
+        background: rgba(255, 149, 0, 0.2);
+        color: var(--color-accent-orange);
+        border: 1px solid var(--color-accent-orange);
+    }
+    
+    &.category-tuning {
+        background: rgba(0, 255, 136, 0.2);
+        color: var(--color-accent-neon);
+        border: 1px solid var(--color-accent-neon);
+    }
+    
+    &.category-garage {
+        background: rgba(0, 204, 255, 0.2);
+        color: var(--color-secondary);
+        border: 1px solid var(--color-secondary);
+    }
+    
+    &.category-other {
+        background: rgba(157, 78, 221, 0.2);
+        color: var(--color-accent-purple);
+        border: 1px solid var(--color-accent-purple);
+    }
+}
+
+// Forms
+// ----------------------------------------------------------------------------
+.form-group {
+    margin-bottom: $spacing-lg;
+    
+    label {
+        display: block;
+        margin-bottom: $spacing-sm;
+        font-weight: $font-weight-medium;
+        color: var(--text-primary);
+    }
+    
+    input,
+    textarea,
+    select {
+        @include input-base;
+    }
+    
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+    
+    select {
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23999' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right $spacing-sm center;
+        background-repeat: no-repeat;
+        background-size: 16px 12px;
+        padding-right: $spacing-xl;
+    }
+    
+    small {
+        display: block;
+        margin-top: $spacing-xs;
+        font-size: $font-size-sm;
+        color: var(--text-muted);
+    }
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+    
+    @include tablet-up {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.form-actions {
+    @include flex-start;
+    gap: $spacing-base;
+    margin-top: $spacing-xl;
+    
+    @include mobile {
+        flex-direction: column;
+        
+        .btn {
+            width: 100%;
+        }
+    }
+}
+
+// File Upload
+// ----------------------------------------------------------------------------
+.file-upload {
+    position: relative;
+    
+    input[type="file"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+    }
+    
+    .file-upload-area {
+        @include flex-column-center;
+        padding: $spacing-2xl;
+        border: 2px dashed var(--border-primary);
+        border-radius: $border-radius-lg;
+        background: var(--bg-secondary);
+        text-align: center;
+        transition: $transition-base;
+        cursor: pointer;
+        
+        &:hover {
+            border-color: var(--color-primary);
+            background: var(--bg-card);
+        }
+        
+        .upload-icon {
+            margin-bottom: $spacing-base;
+            font-size: $font-size-2xl;
+            color: var(--text-muted);
+        }
+        
+        .upload-text {
+            strong {
+                color: var(--text-primary);
+                font-weight: $font-weight-semibold;
+            }
+            
+            small {
+                display: block;
+                margin-top: $spacing-xs;
+                color: var(--text-muted);
+            }
+        }
+    }
+    
+    .image-preview {
+        position: relative;
+        margin-top: $spacing-base;
+        border-radius: $border-radius-lg;
+        overflow: hidden;
+        
+        img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: $spacing-sm;
+            right: $spacing-sm;
+            @include flex-center;
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--color-white);
+            border: none;
+            border-radius: $border-radius-full;
+            cursor: pointer;
+            transition: $transition-base;
+            
+            &:hover {
+                background: var(--color-primary);
+            }
+        }
+    }
+}
+
+// Modals
+// ----------------------------------------------------------------------------
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-modal);
+    @include backdrop-blur();
+    z-index: $z-index-modal;
+    
+    &.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease-out;
+    }
+    
+    .modal-content {
+        background: var(--bg-card);
+        border-radius: $border-radius-xl;
+        border: 1px solid var(--border-primary);
+        max-width: 90vw;
+        max-height: 90vh;
+        width: 100%;
+        max-width: 600px;
+        overflow: hidden;
+        animation: slideUp 0.3s ease-out;
+    }
+    
+    .modal-header {
+        @include flex-between;
+        padding: $spacing-lg;
+        border-bottom: 1px solid var(--border-secondary);
+        
+        h3 {
+            margin: 0;
+            color: var(--text-primary);
+        }
+        
+        .modal-close {
+            @include flex-center;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: $font-size-xl;
+            cursor: pointer;
+            border-radius: $border-radius-base;
+            transition: $transition-base;
+            
+            &:hover {
+                background: var(--bg-secondary);
+                color: var(--text-primary);
+            }
+        }
+    }
+    
+    .modal-body {
+        padding: $spacing-lg;
+        max-height: 70vh;
+        overflow-y: auto;
+        @include custom-scrollbar();
+    }
+}
+
+// Comments
+// ----------------------------------------------------------------------------
+.comments-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: $spacing-lg;
+    @include custom-scrollbar();
+    
+    .comment {
+        @include flex-start;
+        gap: $spacing-sm;
+        padding: $spacing-base;
+        border-bottom: 1px solid var(--border-secondary);
+        
+        &:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-avatar {
+            @include flex-center;
+            width: $avatar-size-sm;
+            height: $avatar-size-sm;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-white);
+            border-radius: $border-radius-full;
+            font-weight: $font-weight-bold;
+            font-size: $font-size-xs;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        
+        .comment-content {
+            flex: 1;
+            
+            .comment-header {
+                @include flex-between;
+                margin-bottom: $spacing-xs;
+                
+                .comment-user {
+                    font-weight: $font-weight-semibold;
+                    color: var(--text-primary);
+                }
+                
+                .comment-meta {
+                    @include flex-center;
+                    gap: $spacing-sm;
+                    
+                    .comment-time {
+                        font-size: $font-size-sm;
+                        color: var(--text-muted);
+                    }
+                    
+                    .comment-delete {
+                        @include flex-center;
+                        width: 20px;
+                        height: 20px;
+                        border: none;
+                        background: transparent;
+                        color: var(--text-muted);
+                        cursor: pointer;
+                        border-radius: $border-radius-sm;
+                        transition: $transition-base;
+                        
+                        &:hover {
+                            background: var(--color-primary);
+                            color: var(--color-white);
+                        }
+                    }
+                }
+            }
+            
+            .comment-text {
+                color: var(--text-secondary);
+                line-height: $line-height-relaxed;
+                margin: 0;
+            }
+        }
+    }
+}
+
+.comment-form {
+    @include flex-column;
+    gap: $spacing-base;
+    
+    textarea {
+        @include input-base;
+        min-height: 80px;
+        resize: vertical;
+    }
+    
+    .btn {
+        align-self: flex-end;
+    }
+}
+
+// Stat Buttons
+// ----------------------------------------------------------------------------
+.stat-btn {
+    @include flex-center;
+    gap: $spacing-xs;
+    padding: $spacing-sm;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: $border-radius-base;
+    cursor: pointer;
+    transition: $transition-base;
+    font-size: $font-size-sm;
+    
+    &:hover {
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+    }
+    
+    &.active {
+        color: var(--color-primary);
+        
+        &.like-btn {
+            color: var(--color-primary);
+            animation: pulse 0.3s ease-out;
+        }
+        
+        &.favorite-btn {
+            color: var(--color-accent-orange);
+        }
+    }
+    
+    .icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+// Dropdowns
+// ----------------------------------------------------------------------------
+.dropdown {
+    position: relative;
+    display: inline-block;
+    
+    .dropdown-toggle {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--bg-card);
+        border: 1px solid var(--border-primary);
+        border-radius: $border-radius-lg;
+        padding: $spacing-sm;
+        min-width: 150px;
+        box-shadow: $shadow-xl;
+        z-index: $z-index-dropdown;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: $transition-base;
+        
+        &.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            @include flex-start;
+            gap: $spacing-sm;
+            width: 100%;
+            padding: $spacing-sm;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: $border-radius-base;
+            cursor: pointer;
+            transition: $transition-base;
+            
+            &:hover {
+                background: var(--bg-secondary);
+                color: var(--text-primary);
+            }
+            
+            .icon {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+}
+
+// Alerts
+// ----------------------------------------------------------------------------
+.alert {
+    @include flex-start;
+    gap: $spacing-sm;
+    padding: $spacing-base;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-lg;
+    
+    .icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+    
+    &.alert-success {
+        background: rgba(0, 255, 136, 0.1);
+        border: 1px solid var(--color-accent-neon);
+        color: var(--color-accent-neon);
+    }
+    
+    &.alert-error {
+        background: rgba(255, 68, 68, 0.1);
+        border: 1px solid var(--color-primary);
+        color: var(--color-primary);
+    }
+    
+    &.alert-warning {
+        background: rgba(255, 149, 0, 0.1);
+        border: 1px solid var(--color-accent-orange);
+        color: var(--color-accent-orange);
+    }
+    
+    &.alert-info {
+        background: rgba(0, 204, 255, 0.1);
+        border: 1px solid var(--color-secondary);
+        color: var(--color-secondary);
+    }
+}
+
+// Filter Buttons
+// ----------------------------------------------------------------------------
+.filter-buttons {
+    @include flex-start;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+    
+    .filter-btn {
+        padding: $spacing-sm $spacing-base;
+        border: 1px solid var(--border-primary);
+        background: var(--bg-card);
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: $border-radius-base;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        transition: $transition-base;
+        
+        &:hover {
+            border-color: var(--color-primary);
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        
+        &.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--color-white);
+        }
+    }
+}
+
+// Tab Navigation
+// ----------------------------------------------------------------------------
+.tab-nav {
+    @include flex-start;
+    border-bottom: 1px solid var(--border-secondary);
+    
+    .tab-btn {
+        padding: $spacing-base $spacing-lg;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-weight: $font-weight-medium;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: $transition-base;
+        
+        &:hover {
+            color: var(--text-primary);
+        }
+        
+        &.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+    }
+}
+
+.tab-content {
+    display: none;
+    padding-top: $spacing-lg;
+    
+    &.active {
+        display: block;
+        animation: fadeIn 0.3s ease-out;
+    }
+}
+
+// Tips Section
+// ----------------------------------------------------------------------------
+.tips-section {
+    margin-top: $spacing-4xl;
+    padding: $spacing-2xl;
+    background: var(--bg-card);
+    border-radius: $border-radius-xl;
+    border: 1px solid var(--border-secondary);
+    
+    h3 {
+        text-align: center;
+        margin-bottom: $spacing-xl;
+        color: var(--text-primary);
+    }
+    
+    .tips-grid {
+        @include grid-auto-fit(250px, $spacing-lg);
+        
+        .tip {
+            @include flex-column;
+            align-items: center;
+            text-align: center;
+            padding: $spacing-lg;
+            
+            .icon {
+                width: 48px;
+                height: 48px;
+                color: var(--color-primary);
+                margin-bottom: $spacing-base;
+            }
+            
+            h4 {
+                margin-bottom: $spacing-sm;
+                color: var(--text-primary);
+            }
+            
+            p {
+                color: var(--text-muted);
+                margin: 0;
+            }
+        }
+    }
+}
+
+// Loading states
+// ----------------------------------------------------------------------------
+.loading-shimmer {
+    @include loading-shimmer;
+    border-radius: $border-radius-base;
+    height: 20px;
+    
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+}
+
+// Responsive utilities
+// ----------------------------------------------------------------------------
+@include mobile {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@include tablet-up {
+    .hide-tablet-up {
+        display: none !important;
+    }
+}
+
+@include desktop-up {
+    .hide-desktop-up {
+        display: none !important;
+    }
+}
+
+.show-mobile {
+    display: none !important;
+    
+    @include mobile {
+        display: block !important;
+    }
+}
+
+.show-tablet-up {
+    display: none !important;
+    
+    @include tablet-up {
+        display: block !important;
+    }
+}
+
+.show-desktop-up {
+    display: none !important;
+    
+    @include desktop-up {
+        display: block !important;
+    }
+}
