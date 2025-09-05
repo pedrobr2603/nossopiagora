@@ -1,0 +1,19 @@
+<Files ~ "\.php$">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "conexao.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "functions.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "config.php">
+    Order deny,allow
+    Deny from all
+</Files>

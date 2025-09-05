@@ -46,4 +46,9 @@ function redirectIfLoggedIn($location = 'index.php') {
         exit();
     }
 }
+
+// REMOVA A FUNÇÃO sanitize() DAQUI - ELA JÁ EXISTE NO functions.php
+// function sanitize($input) {
+//     return htmlspecialchars(strip_tags(trim($input)));
+// }
 ?>
